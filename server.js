@@ -1,4 +1,6 @@
 import express from "express";
+var cookieParser = require("cookie-parser");
+
 import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./config/db.js";
@@ -10,6 +12,7 @@ connectDB();
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(cookieParser());
 
 app.use("/", indexRouter);
 
